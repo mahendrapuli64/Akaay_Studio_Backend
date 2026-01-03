@@ -7,7 +7,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class AspApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(AspApplication.class, args);
+		SpringApplication app = new SpringApplication(AspApplication.class);
+		app.addListeners(new com.studio.ASP.configuration.OnLoadData());
+        app.run(args);
 	}
 
 }
