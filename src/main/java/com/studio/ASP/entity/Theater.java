@@ -3,13 +3,7 @@ package com.studio.ASP.entity;
 import java.awt.print.Book;
 import java.util.List;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Data
@@ -40,8 +34,9 @@ public class Theater {
 	@Column(name="priority")
 	private String priority;
 	
-	@Column(name = "images")
-	private byte[] image;
+//	@Column(name = "images")
+//    @Basic(fetch = FetchType.LAZY)
+//	private byte[] image;
 	
 	@Column(name="type")
 	private String type;
@@ -53,7 +48,10 @@ public class Theater {
 	private String totalPeople;
 	
 	@Column(name="extra_person_charge")
-	private String  extraPersonCharge;;
+	private String  extraPersonCharge;
+
+    @Column(name = "image_path")
+    private String imagePath;
 	
 	@Transient
 	private List<String> slots;

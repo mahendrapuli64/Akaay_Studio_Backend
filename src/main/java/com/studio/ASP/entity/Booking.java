@@ -1,5 +1,7 @@
 package com.studio.ASP.entity;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -28,12 +30,15 @@ public class Booking {
 	
 	@Column(name="booked_time_id")
 	private String bookedTimeId;
+
+    @Column(name = "location")
+    private String location;
 	
 	@Column(name="created_by")
 	private String createdBy;
 	
 	@Column(name="created_date")
-	private String createdDate;
+	private LocalDateTime createdDate;
 	
 	@Column(name="modified_by")
 	private String modifiedBy;
@@ -65,13 +70,17 @@ public class Booking {
 	@Column(name="nickname")
 	private String nickName;
 	
-//	@Column(name = "booking_amount")
-//	private String bookingAmount;
-//	
-//	@Column(name = "razorpay_orderId")
-//	private String razorPayOrderId;
-//	
-//	@Column(name = "razorpay_order_status")
-//	private String razorPayOrderStatus;
+	@Column(name = "dob")
+	private String dateOfBirth;
+	
+	@Column(name = "email")
+	private String emailId;
+
+	
+	@Column(name = "address")
+	private String address;
+	
+	@Column(name = "mode")
+	private String mode;
 	
 }

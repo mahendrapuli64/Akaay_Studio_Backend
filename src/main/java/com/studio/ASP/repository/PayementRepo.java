@@ -11,4 +11,5 @@ import java.util.List;
 public interface PayementRepo extends JpaRepository<Payment,Long>{
 
 	List<Payment> findByBookingId(String bookingId);
+
 }

@@ -12,4 +12,6 @@ public interface AdminRepo extends JpaRepository<Admin, Long>{
 
 	List<Admin> findByEmailId(String emailId);
 
+    List<Admin> findByHashCode(String hashCode);
+
 }

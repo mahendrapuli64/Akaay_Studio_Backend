@@ -8,4 +8,6 @@ import com.studio.ASP.entity.OrderPayment;
 @Repository
 public interface OrderGatewayRepo extends JpaRepository<OrderPayment, Long>{
 
+	OrderPayment findTopByBookingIdOrderByIdDesc(String bookingId);
+
 }

@@ -43,4 +43,7 @@ public class Time {
 	
 	@Column(name = "modified_by")
 	private String modifiedBy;
+
+    @Column(name = "location")
+    private String location;
 }

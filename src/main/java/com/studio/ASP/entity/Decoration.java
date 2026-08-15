@@ -20,6 +20,7 @@ public class Decoration {
     private String name;
 
     @Lob
+    @Basic(fetch = FetchType.LAZY)
     private byte[] image;
 
     @Column(length = 100)

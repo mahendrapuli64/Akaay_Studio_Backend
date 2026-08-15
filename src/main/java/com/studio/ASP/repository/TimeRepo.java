@@ -11,4 +11,6 @@ import com.studio.ASP.entity.Time;
 public interface TimeRepo extends JpaRepository<Time, Integer>{
 
 	List<Time> findByStatus(String status);
+
+    List<Time> findByStatusAndLocation(String status, String location);
 }

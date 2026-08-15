@@ -12,6 +12,14 @@ import com.studio.ASP.entity.Booking;
 public interface BookingRepo extends JpaRepository<Booking, Long>{
 
 	List<Booking> findByBookedDate(String bookedDate);
-	
+
+    List<Booking> findByBookedDateAndBookedTimeIdAndBookingStatusIn(
+            String bookedDate,
+            String bookedTimeId,
+            List<String> bookingStatus
+    );
+
 	Booking findByBookingId(String bookId);
+
+    List<Booking> findByTheaterIdIn(List<String> theaterId);
 }

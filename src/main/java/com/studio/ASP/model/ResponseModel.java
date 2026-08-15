@@ -40,4 +40,6 @@ public class ResponseModel {
 	public String data;
 	public String orderId;
 	public String publicKey;
+    public String keyCode;
+    public String bookingId;
 }

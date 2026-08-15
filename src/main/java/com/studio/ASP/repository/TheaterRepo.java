@@ -10,7 +10,8 @@ import com.studio.ASP.entity.Theater;
 @Repository
 public interface TheaterRepo extends JpaRepository<Theater, Integer>{
 	
-	List<Theater> findByStatus(String status);
-	
+	List<Theater> findByStatusAndLocation(String status,String location);
+
+    List<Theater> findByStatus(String status);
 	Theater findByName(String name);
 }

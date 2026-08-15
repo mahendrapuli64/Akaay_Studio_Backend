@@ -1,12 +1,6 @@
 package com.studio.ASP.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
@@ -25,8 +19,8 @@ public class HomeServiceCard {
 	@Column(name = "description")
 	private String description;
 	
-	@Column(name = "image")
-	private byte[] image;
+	@Column(name = "image_path")
+	private String imagePath;
 	
 	@Column(name = "status")
 	private String status;

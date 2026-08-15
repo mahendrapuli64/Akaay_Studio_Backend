@@ -1,12 +1,6 @@
 package com.studio.ASP.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Lob;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Table(name="asp_mast_images")
@@ -22,6 +16,7 @@ public class Images {
 	    private String name;
 
 	    @Column(name = "image", nullable = false)
+        @Basic(fetch = FetchType.LAZY)
 	    private byte[] image;
 
 	    @Column(name = "image_name", length = 100)

@@ -2,6 +2,7 @@ package com.studio.ASP.model;
 
 import java.util.List;
 
+import jakarta.validation.constraints.Pattern;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
@@ -14,9 +15,11 @@ import lombok.Data;
 public class RequestModel {
 
 	@NotNull(message = "name is required ")
+    @Pattern(regexp = "^[A-Za-z .'-]+$", message = "Invalid name")
 	public String name;
 	
 	@NotNull(message = "id is required")
+    @Pattern(regexp = "^[6-9]\\d{9}$", message = "Invalid mobile number")
 	public String mobileNumber;
 	
 	public String id;
@@ -68,6 +71,19 @@ public class RequestModel {
 	
 	public String razorpaySignature;
 	
+	public String emailId;
 	
+	public String address;
 	
+	public String dateOfBirth;
+
+    public String location;
+
+    public String theaterId;
+
+    public String demo;
+
+    public String hashCode;
+
+    public String mode;
 }

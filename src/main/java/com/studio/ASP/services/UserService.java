@@ -32,7 +32,13 @@ public interface UserService {
 
 	public ResponseEntity<ResponseModel> adminLogin(RequestModel requestModel);
 
-	public ResponseEntity<ResponseModel> bookDetails();
+	public ResponseEntity<ResponseModel> bookDetails(RequestModel requestModel);
 
 	public ResponseEntity<ResponseModel> updateBookedDetailsStatus(RequestModel requestModel);
+
+	public ResponseEntity<ResponseModel> updateBookedDetailsOfflineStatus(RequestModel requestModel);
+
+    ResponseEntity<ResponseModel> saveBookingDate(RequestModel requestModel);
+
+    ResponseEntity<ResponseModel> saveTheatre(RequestModel requestModel);
 }

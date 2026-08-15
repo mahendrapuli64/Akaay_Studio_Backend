@@ -21,4 +21,14 @@ public class Admin {
 
     @Column(name = "password", nullable = false, length = 100)
     private String password;
+
+    @Column(name = "location")
+    private String location;
+
+    @Column(name = "role")
+    private String role;
+
+    @Column(name="hashcode")
+    public String hashCode;
+
 }
