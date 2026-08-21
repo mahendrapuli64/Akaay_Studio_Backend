@@ -14,7 +14,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Component
-public class OnLoadData implements ApplicationListener<ApplicationEnvironmentPreparedEvent> {
+public class
+OnLoadData implements ApplicationListener<ApplicationEnvironmentPreparedEvent> {
 
     @Override
     public void onApplicationEvent(ApplicationEnvironmentPreparedEvent event) {

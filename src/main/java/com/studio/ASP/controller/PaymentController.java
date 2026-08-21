@@ -23,14 +23,14 @@ public class PaymentController {
 	@Autowired
 	private PayementService paymentService;
 
-	@PostMapping("/create-order")
+	@PostMapping("/customer/create-order")
 	public ResponseEntity<ResponseModel> createOrder(@RequestBody RequestModel requestModel) {
 
 		log.info("API called: Create payment order");
 		return paymentService.createOrder(requestModel);
 	}
 
-	@PostMapping("/verify-payment")
+	@PostMapping("/customer/verify-payment")
 	public ResponseEntity<ResponseModel> verifyOrderPayment(@RequestBody RequestModel requestModel) {
 
 		log.info("API called: Verify payment order");

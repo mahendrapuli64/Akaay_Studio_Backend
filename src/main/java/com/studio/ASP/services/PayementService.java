@@ -58,9 +58,13 @@ public class PayementService {
 
 //		this.razorPayKey = environment.getProperty("razorpay.key.id");
 //		this.razorPaySecret = environment.getProperty("razorpay.key.secret");
-		
-		this.razorPayKey ="rzp_live_TICOzD0LJz63AD";
-		this.razorPaySecret ="EDJ7oBuJBwLb7OIbwJLLj02F";
+//		prod
+//		this.razorPayKey ="rzp_live_TICOzD0LJz63AD";
+//		this.razorPaySecret ="EDJ7oBuJBwLb7OIbwJLLj02F";
+
+        //		local
+		this.razorPayKey ="rzp_test_RdGceREXIDc7V7";
+		this.razorPaySecret ="wx31bobN1VfjQjQOGG9NIpTW";
 
 		System.out.println("Loaded Razorpay Key: " + razorPayKey);
 		System.out.println("Loaded Razorpay Secret: " + razorPaySecret);
