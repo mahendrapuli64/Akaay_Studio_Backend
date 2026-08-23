@@ -19,6 +19,9 @@ public class Decoration {
     @Column(length = 100)
     private String name;
 
+    @Column(length = 100)
+    private String location;
+
     @Lob
     @Basic(fetch = FetchType.LAZY)
     private byte[] image;

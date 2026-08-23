@@ -12,4 +12,6 @@ public interface DecorationRepo extends JpaRepository<Decoration, Long>{
 
 	List<Decoration> findByStatus(String status);
 
+    List<Decoration> findByStatusAndLocation(String status, String location);
+
 }

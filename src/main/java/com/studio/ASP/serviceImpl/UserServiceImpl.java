@@ -554,7 +554,8 @@ public class UserServiceImpl implements UserService {
 	public ResponseEntity<ResponseModel> getDecoration(RequestModel requestModel) {
 		ResponseModel resp = new ResponseModel();
 		try {
-			List<Decoration> allDecorations = decorationRepo.findByStatus("1");
+            String location = userRepo.findLocationById(requestModel.getId());
+			List<Decoration> allDecorations = decorationRepo.findByStatusAndLocation("1",location);
 
 			// Sort by priority (ascending order)
 			allDecorations.sort(Comparator.comparingInt(d -> Integer.parseInt(d.getPriority())));
