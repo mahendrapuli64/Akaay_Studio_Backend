@@ -3,7 +3,6 @@ package com.studio.ASP.controller;
 import com.studio.ASP.entity.AdminUser;
 import com.studio.ASP.repository.AdminUserRepository;
 import com.studio.ASP.security.admin.AdminJwtService;
-import com.studio.ASP.serviceImpl.AdminAuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminAuthController {
 
     @Autowired
-    private AdminAuthService adminAuthService;
+    private AdminJwtService adminAuthService;
 
     @Autowired
     private AdminUserRepository adminUserRepository;

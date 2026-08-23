@@ -1,55 +1,107 @@
 package com.studio.ASP.serviceImpl;
 
 import com.studio.ASP.entity.AdminUser;
+import com.studio.ASP.model.AdminLoginRequest;
+import com.studio.ASP.model.AdminLoginResponse;
 import com.studio.ASP.repository.AdminUserRepository;
 import com.studio.ASP.security.admin.AdminJwtService;
-import org.springframework.beans.factory.annotation.Autowired;
+
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class AdminAuthService {
 
-    @Autowired
-    private AdminUserRepository adminUserRepository;
+    private final AdminUserRepository
+            adminUserRepository;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    private final PasswordEncoder
+            passwordEncoder;
 
-    @Autowired
-    private AdminJwtService jwtService;
+    private final AdminJwtService
+            adminJwtService;
 
-    public String login(
-            String username,
-            String password
+
+    public AdminLoginResponse login(
+            AdminLoginRequest request
     ) {
 
+        /*
+         * Find user
+         */
         AdminUser user =
                 adminUserRepository
-                        .findByUsername(username)
-                        .orElseThrow(() ->
-                                new RuntimeException(
-                                        "Invalid username or password"
-                                )
+                        .findByUsername(
+                                request.getUserName()
+                        )
+                        .orElse(null);
+
+
+        if (user == null) {
+
+            return new AdminLoginResponse(
+                    401,
+                    "Invalid username or password",
+                    null
+            );
+        }
+
+
+        /*
+         * Check user status
+         */
+        if (
+                user.getStatus() == null
+                        ||
+                        user.getStatus() != 1
+        ) {
+
+            return new AdminLoginResponse(
+                    403,
+                    "Admin account is inactive",
+                    null
+            );
+        }
+
+
+        /*
+         * Check BCrypt password
+         */
+        if (
+                !passwordEncoder.matches(
+                        request.getPassword(),
+                        user.getPassword()
+                )
+        ) {
+
+            return new AdminLoginResponse(
+                    401,
+                    "Invalid username or password",
+                    null
+            );
+        }
+
+
+        /*
+         * Generate ADMIN JWT
+         */
+        String token =
+                adminJwtService
+                        .generateAdminToken(
+
+                                user.getId(),
+
+                                user.getUsername()
                         );
 
-        if (user.getStatus() != 1) {
 
-            throw new RuntimeException(
-                    "Admin account is disabled"
-            );
-        }
-
-        if (!passwordEncoder.matches(
-                password,
-                user.getPassword()
-        )) {
-
-            throw new RuntimeException(
-                    "Invalid username or password"
-            );
-        }
-
-        return username;
+        return new AdminLoginResponse(
+                200,
+                "Admin login successful",
+                token
+        );
     }
 }
