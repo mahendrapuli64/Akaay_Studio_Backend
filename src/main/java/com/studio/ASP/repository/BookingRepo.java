@@ -23,7 +23,16 @@ public interface BookingRepo extends JpaRepository<Booking, Long>{
 
 	Booking findByBookingId(String bookId);
 
-    List<Booking> findByTheaterIdIn(List<String> theaterId);
+    @Query("""
+    SELECT b
+    FROM Booking b
+    WHERE b.theaterId IN :theaterIds
+      AND b.bookingStatus = '1'
+    ORDER BY b.createdDate DESC
+""")
+    List<Booking> findByTheaterIdInOrderByCreatedDateDesc(
+            @Param("theaterIds") List<String> theaterIds
+    );
 
     @Query("SELECT b.location FROM Booking b WHERE b.bookingId = :id")
     String findLocationById(@Param("id") String id);

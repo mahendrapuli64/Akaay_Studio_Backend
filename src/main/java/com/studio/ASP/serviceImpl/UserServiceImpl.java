@@ -855,31 +855,33 @@ public class UserServiceImpl implements UserService {
                     List<String> theaterID = List.of("1","2");
                     String today = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 
-                    bookings = userRepo.findByTheaterIdIn(theaterID);
+                    bookings = userRepo.findByTheaterIdInOrderByCreatedDateDesc(theaterID);
 
-                    bookings = bookings.stream()
-                            .filter(booking -> "1".equals(booking.getBookingStatus()))
-                            .sorted(
-                                    Comparator
-                                            .comparing((Booking b) -> !today.equals(b.getBookedDate()))
-                                            .thenComparing(Booking::getId, Comparator.reverseOrder())
-                            )
-                            .toList();
+//                    bookings = bookings.stream()
+//                            .filter(booking -> "1".equals(booking.getBookingStatus()))
+//                            .sorted(
+//                                    Comparator.comparing(
+//                                            Booking::getCreatedDate,
+//                                            Comparator.nullsLast(Comparator.reverseOrder())
+//                                    )
+//                            )
+//                            .toList();
                 }else if("JAIPUR".equalsIgnoreCase(admins.get(0).getLocation()))
                 {
                     List<String> theaterID = List.of("3","4");
                     String today = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 
-                    bookings = userRepo.findByTheaterIdIn(theaterID);
+                    bookings = userRepo.findByTheaterIdInOrderByCreatedDateDesc(theaterID);
 
-                    bookings = bookings.stream()
-                            .filter(booking -> "1".equals(booking.getBookingStatus()))
-                            .sorted(
-                                    Comparator
-                                            .comparing((Booking b) -> !today.equals(b.getBookedDate()))
-                                            .thenComparing(Booking::getId, Comparator.reverseOrder())
-                            )
-                            .toList();
+//                    bookings = bookings.stream()
+//                            .filter(booking -> "1".equals(booking.getBookingStatus()))
+//                            .sorted(
+//                                    Comparator.comparing(
+//                                            Booking::getCreatedDate,
+//                                            Comparator.nullsLast(Comparator.naturalOrder())
+//                                    )
+//                            )
+//                            .toList();
                 }
             }else
             {
@@ -903,6 +905,10 @@ public class UserServiceImpl implements UserService {
 	            bookingMap.put("phone", booking.getMobileNumber());
 	            bookingMap.put("nickName", booking.getNickName());
 	            bookingMap.put("mode",booking.getMode());
+                bookingMap.put("address",booking.getAddress());
+                bookingMap.put("Location",booking.getLocation());
+                String createdDate = formatDate(booking.getCreatedDate());
+                bookingMap.put("createdDate",createdDate);
                 Optional<Time> time = Optional.empty();
                 if (booking != null && booking.getBookedTimeId() != null) {
                     time = timeRepo.findById(Integer.parseInt(booking.getBookedTimeId()));
@@ -1136,4 +1142,13 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    public static String formatDate(LocalDateTime dateTime) {
+        if (dateTime == null) {
+            return "";
+        }
+
+        return dateTime.format(
+                DateTimeFormatter.ofPattern("dd/MM/yyyy")
+        );
+    }
 }

@@ -19,7 +19,11 @@ public class SecurityConfig {
 
 //    private static final String CORS_ALLOW_ORIGIN = "https://akaaystudio.com";
 
-    private static final String CORS_ALLOW_ORIGIN = "http://localhost:3000";
+    private static final List<String> CORS_ALLOWED_ORIGINS = List.of(
+            "http://localhost:3000",
+            "http://103.253.200.180"
+    );
+
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
@@ -72,7 +76,7 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(List.of(CORS_ALLOW_ORIGIN));
+        configuration.setAllowedOrigins(CORS_ALLOWED_ORIGINS);
 
         configuration.setAllowedMethods(List.of(
                 "GET",
